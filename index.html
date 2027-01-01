@@ -20,7 +20,7 @@
  try{
   const files=Array.from({length:10},(_,i)=>'part-'+String(i).padStart(2,'0')+'.txt?v=20270101');
   const chunks=await Promise.all(files.map(async url=>{
-   const response=await fetch(url,{cache:'no-store'});
+   const response=await fetch(url,{cache:'default'});
    if(!response.ok) throw new Error('تعذر تحميل '+url.split('?')[0]+' ('+response.status+')');
    const value=await response.text();
    if(!value.trim()) throw new Error('ملف فارغ: '+url.split('?')[0]);
